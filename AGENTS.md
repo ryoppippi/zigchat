@@ -46,27 +46,25 @@ The application is structured as a simple single-file CLI tool:
   - Defines the executable target
   - Configures cross-compilation for multiple platforms
   - Sets up test runner
-  - Includes custom fmt-check step for CI
+  - Adds a fmt-check step
 
 ## Key Dependencies
 
 - **clap v0.11.0**: Used for command-line argument parsing
-- **Zig 0.15.x**: The project requires Zig 0.15.x (currently using 0.15.2 via nixpkgs)
+- **Zig 0.15.x**: The project requires Zig 0.15.x (pinned to 0.15.2 via zig-overlay)
 - **zon2nix**: Used to generate Nix expressions from build.zig.zon dependencies
 
 ## CI/CD Pipeline
 
 The project uses GitHub Actions for:
-- Format checking (zig fmt)
-- Running tests
-- Building binaries for Linux (x86_64, aarch64), Windows (x86_64), and macOS (x86_64, aarch64)
-- Automated releases when tags are pushed
+- Format checking, building and tests via `just`
+- Building binaries for Linux, Windows and macOS (x86_64, aarch64) and drafting a release on `v*` tags
 
 ## Nix Integration
 
 The project uses zon2nix for dependency management in Nix builds:
 - **deps.nix**: Auto-generated from build.zig.zon using `zon2nix > deps.nix`
-- **flake.nix**: Uses `zig_0_15.hook` from nixpkgs for build integration
+- **flake.nix**: Takes Zig from zig-overlay and links deps.nix into the Zig global cache
 
 To regenerate deps.nix after updating dependencies:
 ```bash
